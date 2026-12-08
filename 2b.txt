@@ -1,0 +1,79 @@
+3. Configure the switch
+Click the switch → CLI.
+
+If the initial configuration dialog appears, type no and press Enter.
+
+Enter these commands one by one:
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname S1
+
+
+Assign PC0 to port Fa0/1:
+S1(config)# interface fastEthernet 0/1
+S1(config-if)# description Connected_to_PC0
+S1(config-if)# switchport mode access
+S1(config-if)# no shutdown
+S1(config-if)# exit
+
+
+Assign PC1 to port Fa0/2:
+S1(config)# interface fastEthernet 0/2
+S1(config-if)# description Connected_to_PC1
+S1(config-if)# switchport mode access
+S1(config-if)# no shutdown
+S1(config-if)# exit
+
+
+Configure router connection:
+S1(config)# interface fastEthernet 0/3
+S1(config-if)# description Connected_to_Router
+S1(config-if)# switchport mode access
+S1(config-if)# no shutdown
+S1(config-if)# exit
+
+
+Save configuration:
+S1(config)# end
+S1# write memory
+
+
+4. Verify switch port assignment
+Enter:
+show interfaces status
+
+
+You should see the connected ports and their status.
+
+Also enter:
+show mac address-table
+
+
+This displays the MAC addresses learned by the switch.
+5. Configure the router
+Click Router → CLI.
+
+Enter:
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+
+
+Configure the GigabitEthernet interface:
+R1(config)# interface gigabitEthernet 0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+
+Save the configuration:
+R1(config)# end
+R1# write memory
+
+
+6. Test connectivity
+Now check whether the computers can communicate.
+1. Click PC0.
+2. Open Desktop → Command Prompt.
+3. Enter:
+ping 192.168.1.3

@@ -1,0 +1,210 @@
+Step 1: Open Wireshark
+
+Open Wireshark and select your Ethernet network interface.
+
+
+
+
+
+
+
+
+docs.ysoft.cloud
+
+
+Step 2: Start packet capturing
+- Double-click the Ethernet interface.
+- Open PowerShell.
+- Generate network traffic using:
+ping google.com
+
+
+For TCP traffic, open a website in your browser.
+
+For UDP traffic, you can use your previous UDP chat or file transfer practical.
+
+Step 3: Apply display filters
+
+Use the following filters individually.
+Protocol	Wireshark filter
+Ethernet	eth
+IP	ip
+TCP	tcp
+UDP	udp
+
+4. Analyze packet formats
+1. Ethernet Frame Format
+
+
+
+
+
+
+
+
+linkedin.com
+
+
+Ethernet operates at the Data Link Layer.
+Field	Size
+Destination MAC	6 bytes
+Source MAC	6 bytes
+Type	2 bytes
+Data	46–1500 bytes
+FCS	4 bytes
+
+Analysis:
+- Destination MAC: Identifies the receiving interface.
+- Source MAC: Identifies the sending interface.
+- Type: Specifies the upper-layer protocol.
+- Data: Contains the IP packet.
+- FCS: Detects transmission errors.
+2. IP Packet Format
+
+
+
+
+
+
+
+
+wasilzafar.com
+
+
+IP operates at the Network Layer.
+Field	Size
+Version	4 bits
+Header Length	4 bits
+Total Length	16 bits
+Identification	16 bits
+Flags	3 bits
+Fragment Offset	13 bits
+TTL	8 bits
+Protocol	8 bits
+Header Checksum	16 bits
+Source IP	32 bits
+Destination IP	32 bits
+
+Analysis:
+- Version: Identifies IPv4 or IPv6.
+- TTL: Limits packet lifetime.
+- Protocol: Identifies TCP or UDP.
+- Source IP: Sender's IP address.
+- Destination IP: Receiver's IP address.
+- Header checksum: Checks IPv4 header errors.
+3. TCP Segment Format
+
+
+
+
+
+
+
+
+mylinking.com
+
+
+TCP operates at the Transport Layer.
+Field	Size
+Source Port	16 bits
+Destination Port	16 bits
+Sequence Number	32 bits
+Acknowledgment Number	32 bits
+Header Length	4 bits
+Flags	9 bits
+Window Size	16 bits
+Checksum	16 bits
+Urgent Pointer	16 bits
+
+Analysis:
+- Source Port: Identifies the sender application.
+- Destination Port: Identifies the receiver application.
+- Sequence Number: Maintains data ordering.
+- Acknowledgment Number: Acknowledges received data.
+- Flags: SYN, ACK, FIN, RST, PSH and URG.
+- Window Size: Controls data flow.
+- Checksum: Detects errors.
+4. UDP Datagram Format
+
+
+
+
+
+
+
+
+youstable.com
+
+
+UDP operates at the Transport Layer.
+Field	Size
+Source Port	16 bits
+Destination Port	16 bits
+Length	16 bits
+Checksum	16 bits
+Data	Variable
+
+Analysis:
+- Source Port: Sending application port.
+- Destination Port: Receiving application port.
+- Length: Total UDP header and data size.
+- Checksum: Used for error detection.
+UDP has a fixed header size of 8 bytes.
+5. How to inspect packets in Wireshark
+After capturing packets:
+
+
+
+
+
+
+
+
+hesaitechnology.github.io
+
+
+Click any packet and expand the relevant sections:
+Frame
+Ethernet II
+Internet Protocol Version 4
+Transmission Control Protocol
+User Datagram Protocol
+Data
+
+
+For example, when analyzing a TCP packet, expand:
+Ethernet II
+    Destination
+    Source
+    Type
+
+Internet Protocol Version 4
+    Source Address
+    Destination Address
+    TTL
+    Protocol
+
+Transmission Control Protocol
+    Source Port
+    Destination Port
+    Sequence Number
+    Acknowledgment Number
+    Flags
+    Window Size
+
+
+6. Difference between TCP and UDP
+TCP	UDP
+Connection-oriented	Connectionless
+Reliable	No delivery guarantee
+Minimum header 20 bytes	Header 8 bytes
+Ordered delivery	No ordering guarantee
+More overhead	Less overhead
+
+7. Expected output
+After capturing and analyzing the packets, you should be able to identify:
+Protocol	Fields observed
+Ethernet	Source MAC, Destination MAC, Type
+IP	Source IP, Destination IP, TTL
+TCP	Source Port, Destination Port, Flags
+UDP	Source Port, Destination Port, Length

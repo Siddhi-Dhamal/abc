@@ -1,0 +1,83 @@
+Step 1: Open Wireshark
+1. Open Wireshark.
+2. Select Npcap Loopback Adapter.
+3. Start capturing packets.
+
+
+
+
+
+
+
+
+troushoo.blog.fc2.com
+
+
+Step 2: Generate TCP traffic
+You can use your previous TCP practical programs, such as:
+- TCP Calculator
+- TCP File Transfer
+- TCP Chat
+Run the server in one terminal and the client in another.
+
+Use this Wireshark filter:
+tcp
+
+
+You will observe TCP packets such as SYN, SYN-ACK, ACK and data packets.
+Step 3: Generate UDP traffic
+Run your previous UDP programs:
+- UDP Chat
+- UDP File Transfer
+- UDP Calculator
+Apply this filter:
+udp
+
+
+You will see UDP packets containing source port, destination port, length and checksum.
+Step 4: Analyze IP packets
+Apply:
+ip
+
+
+Click any packet and expand:
+Internet Protocol Version 4
+
+
+Observe:
+- Source IP
+- Destination IP
+- TTL
+- Protocol
+- Header length
+- Total length
+Step 5: Analyze Ethernet packets
+Important limitation
+The Npcap Loopback Adapter does not capture normal Ethernet frames. It uses a loopback-specific packet representation.
+
+To observe Ethernet headers:
+1. Select your actual Wi-Fi or Ethernet interface in Wireshark.
+2. Start capturing.
+3. Open PowerShell.
+4. Run:
+ipconfig
+
+
+Find your Default Gateway and ping it:
+ping 192.168.1.1
+
+
+Replace the address with your actual gateway.
+
+Now inspect the captured packets and expand the Ethernet II section, if the interface exposes Ethernet-formatted frames.
+
+For Wi-Fi, raw 802.11 frame analysis may require monitor mode and a compatible adapter.
+5. Wireshark filters for your practical
+Protocol	Display filter
+Ethernet II	eth
+IPv4	ip
+TCP	tcp
+UDP	udp
+ICMP	icmp
+TCP or UDP	tcp or udp
+All traffic on port 8080	tcp.port == 8080 or udp.port == 8080

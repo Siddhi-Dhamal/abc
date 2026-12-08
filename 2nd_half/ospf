@@ -1,0 +1,225 @@
+2. Network topology
+We will create a network containing:
+- 3 Routers (R1, R2, R3)
+- 3 Switches (S1, S2, S3)
+- 3 PCs (PC1, PC2, PC3)
+Our topology will look like this:
+PC1
+
+192.168.1.2
+
+Switch 1
+
+Router R1
+
+OSPF Area 0
+
+
+10.0.12.0/30
+
+Router R2
+
+OSPF Area 0
+
+10.0.23.0/30
+
+Router R3
+
+OSPF Area 0
+
+Switch 3
+
+PC3
+
+192.168.3.2
+
+
+PC2 and Switch 2 connect to R2's LAN interface.
+
+For this topology, use Cisco 2911 routers, which provide three Gigabit Ethernet interfaces.
+3. IP Addressing Table
+Assign the following IP addresses:
+Device	Interface	IP Address
+R1	G0/0	192.168.1.1/24
+R1	G0/1	10.0.12.1/30
+R2	G0/0	192.168.2.1/24
+R2	G0/1	10.0.12.2/30
+R2	G0/2	10.0.23.1/30
+R3	G0/0	192.168.3.1/24
+R3	G0/1	10.0.23.2/30
+
+PC configuration:
+PC	IP Address	Subnet Mask	Default Gateway
+PC1	192.168.1.2	255.255.255.0	192.168.1.1
+PC2	192.168.2.2	255.255.255.0	192.168.2.1
+PC3	192.168.3.2	255.255.255.0	192.168.3.1
+
+4. Step-by-step implementation in Packet Tracer
+Step 1: Add devices
+Open Cisco Packet Tracer.
+
+From the bottom device panel:
+1. Add three Cisco 2911 routers.
+2. Add three 2960 switches.
+3. Add three PCs.
+Step 2: Connect devices
+Use Copper Straight-Through cables for PC-to-switch and switch-to-router connections.
+
+For router-to-router connections, use Copper Cross-Over cables or automatic connection selection.
+
+Connect:
+- PC1 → Switch1 → R1 G0/0
+- R1 G0/1 → R2 G0/1
+- PC2 → Switch2 → R2 G0/0
+- R2 G0/2 → R3 G0/1
+- PC3 → Switch3 → R3 G0/0
+Step 3: Configure Router R1
+Click R1 → CLI.
+
+Enter the following commands:
+
+enable
+configure terminal
+
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitEthernet 0/1
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+
+router ospf 1
+router-id 1.1.1.1
+network 192.168.1.0 0.0.0.255 area 0
+network 10.0.12.0 0.0.0.3 area 0
+exit
+
+end
+write memory
+
+
+
+Step 4: Configure Router R2
+Click R2 → CLI.
+
+enable
+configure terminal
+
+interface gigabitEthernet 0/0
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitEthernet 0/1
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+
+interface gigabitEthernet 0/2
+ip address 10.0.23.1 255.255.255.252
+no shutdown
+exit
+
+router ospf 1
+router-id 2.2.2.2
+network 192.168.2.0 0.0.0.255 area 0
+network 10.0.12.0 0.0.0.3 area 0
+network 10.0.23.0 0.0.0.3 area 0
+exit
+
+end
+write memory
+
+
+
+Step 5: Configure Router R3
+Click R3 → CLI.
+
+enable
+configure terminal
+
+interface gigabitEthernet 0/0
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitEthernet 0/1
+ip address 10.0.23.2 255.255.255.252
+no shutdown
+exit
+
+router ospf 1
+router-id 3.3.3.3
+network 192.168.3.0 0.0.0.255 area 0
+network 10.0.23.0 0.0.0.3 area 0
+exit
+
+end
+write memory
+
+
+
+5. Configure PC IP addresses
+Click each PC → Desktop → IP Configuration.
+
+Enter the IP addresses from the table above.
+
+For example, PC1:
+
+
+
+
+
+
+
+
+blog.poudelmadhav.com.np
+
+
+Enter:
+- IP Address: 192.168.1.2
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 192.168.1.1
+Repeat for PC2 and PC3 using their respective addresses.
+6. Verify OSPF configuration
+After configuring all three routers, use these commands.
+
+Command 1: Check OSPF neighbors
+show ip ospf neighbor
+
+
+This displays the neighboring routers discovered by OSPF.
+
+Command 2: Check routing table
+show ip route
+
+
+You should see routes marked with the letter:
+
+O
+ OSPF-learned routes.
+
+For example, R1 should learn the following networks:
+O 192.168.2.0/24
+O 192.168.3.0/24
+
+
+Command 3: Check OSPF protocols
+show ip protocols
+
+
+This displays the routing protocol and OSPF information.
+7. Test connectivity using ping
+Now test whether the PCs can communicate with each other.
+
+Click PC1 → Desktop → Command Prompt.
+
+Enter:
+ping 192.168.2.2
+
+
+Then:
+ping 192.168.3.2
